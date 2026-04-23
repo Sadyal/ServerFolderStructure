@@ -2,9 +2,12 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 
-import testRoutes from "./routes/testRoutes.js";
-
+import connectDB from "./config/db.js"; // 👈 add this
+import userRoutes from "./routes/userRoutes.js";
 dotenv.config();
+
+// Connect Database
+connectDB();
 
 const app = express();
 
@@ -17,8 +20,8 @@ app.get("/", (req, res) => {
   res.send("API is running...");
 });
 
-// Use routes
-app.use("/api/test", testRoutes);
+// Routes
+app.use("/api/users", userRoutes);
 
 // Server start
 const PORT = process.env.PORT || 4000;
@@ -26,4 +29,3 @@ const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
 });
-
