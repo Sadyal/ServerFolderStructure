@@ -1,5 +1,4 @@
 // middleware for validating the user
-
 export const validateUser =(req , res , next)=>{
   const{name,email}=req.body;
   if(!name||!email){
